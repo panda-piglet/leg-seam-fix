@@ -1,0 +1,25 @@
+{
+  "schemaVersion": 1,
+  "id": "leg_seam_fix",
+  "version": "${version}",
+  "name": "Leg Seam Fix",
+  "description": "Fixes player leg midline texture bleeding (MC-260884 / MC-157970) while preserving vanilla silhouette, UV mapping, animations, and armor rendering.",
+  "authors": [
+    "panda-piglet"
+  ],
+  "contact": {
+    "sources": "https://github.com/panda-piglet/leg-seam-fix",
+    "issues": "https://github.com/panda-piglet/leg-seam-fix/issues"
+  },
+  "license": "MIT",
+  "environment": "client",
+  "mixins": [
+    "leg_seam_fix.mixins.json",
+    "leg_seam_fix.compat.skinlayers3d.mixins.json"
+  ],
+  "depends": {
+    "fabricloader": ">=${loader_version}",
+    "minecraft": "=${minecraft_version}",
+    "java": ">=25"
+  }
+}

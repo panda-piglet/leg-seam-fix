@@ -1,0 +1,13 @@
+{
+  "required": false,
+  "minVersion": "0.8",
+  "package": "com.piglet.legseamfix.compat.skinlayers3d.mixin",
+  "plugin": "com.piglet.legseamfix.compat.skinlayers3d.SkinLayers3DMixinPlugin",
+  "compatibilityLevel": "JAVA_25",
+  "injectors": {
+    "defaultRequire": 0
+  },
+  "client": [
+    "SkinLayers3DMixin"
+  ]
+}
