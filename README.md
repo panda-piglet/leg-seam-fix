@@ -2,7 +2,7 @@
 
 [简体中文](README.zh-CN.md)
 
-A lightweight, client-only Fabric mod for **Minecraft Java Edition 26.4** that eliminates asymmetric skin texture bleeding down the inner seam between a player's legs (`MC-260884` / `MC-157970`), while staying faithful to vanilla silhouettes, UV mapping, animations, and armor rendering.
+A lightweight, client-only Fabric mod for **Minecraft Java Edition 26.3** that eliminates asymmetric skin texture bleeding down the inner seam between a player's legs (`MC-260884` / `MC-157970`), while staying faithful to vanilla silhouettes, UV mapping, animations, and armor rendering.
 
 ---
 
@@ -28,20 +28,20 @@ Leg Seam Fix adjusts only the inner leg boundaries and standing leg micro-rotati
 
 ## Requirements & Compatibility
 
-- **Minecraft**: Java Edition `26.4`
+- **Minecraft**: Java Edition `26.3`
 - **Mod Loader**: Fabric Loader `>= 0.20.1`
 - **Java**: Java `25`
 - **Environment**: **Client-only** (not needed on servers)
 - **Required Dependencies**: None (Fabric API is **not** required)
 - **Optional Compatibility**:
-  - **Skin Layers 3D** (`skinlayers3d`) `1.12.0-mc26.4` (Fabric) — verified target. If Skin Layers 3D is not installed, the compatibility module is not loaded. If an unverified or ABI-changed version is detected, the compatibility module disables itself with a single warning to prevent crashes (visual compatibility on unverified versions is not guaranteed).
-- **Other Mods**: Compatibility with third-party player animation, custom entity model, or shader mods other than Skin Layers 3D `1.12.0-mc26.4` has **not** been formally verified yet.
+  - **Skin Layers 3D** (`skinlayers3d`) `1.12.0-mc26.3` (Fabric) — verified target. If Skin Layers 3D is not installed, the compatibility module is not loaded. If an unverified or ABI-changed version is detected, the compatibility module disables itself with a single warning to prevent crashes (visual compatibility on unverified versions is not guaranteed).
+- **Other Mods**: Compatibility with third-party player animation, custom entity model, or shader mods other than Skin Layers 3D `1.12.0-mc26.3` has **not** been formally verified yet.
 
 ---
 
 ## Installation
 
-1. Install **Fabric Loader** (`>= 0.20.1`) for **Minecraft 26.4**.
+1. Install **Fabric Loader** (`>= 0.20.1`) for **Minecraft 26.3**.
 2. Download the Leg Seam Fix `.jar` file and place it into your client's `.minecraft/mods/` folder.
 3. Launch the game. No configuration file or extra library is needed.
 

@@ -3,7 +3,7 @@
 ## Requirements
 
 - **JDK**: Java 25 (e.g., OpenJDK 25 / GraalVM 25 LTS)
-- **Minecraft**: `26.4` (unobfuscated Mojang names)
+- **Minecraft**: `26.3` (unobfuscated Mojang names)
 - **Fabric Loader**: `0.20.1`+
 - **Fabric Loom**: `1.20.1` (`net.fabricmc.fabric-loom`)
 - **Gradle**: `9.9.3` (via included Gradle Wrapper)
@@ -37,7 +37,7 @@
 
 ## Optional Compile-Only Dependency
 
-Skin Layers 3D (`1.12.0-mc26.4`) is referenced in `build.gradle.kts` strictly as a pinned `compileOnly` Modrinth Maven coordinate (`maven.modrinth:3dskinlayers:FkP6Rsat`). It is never included in the output JAR and is excluded from the primary `:test` runtime classpath so absent-mod isolation is verified on every build.
+Skin Layers 3D (`1.12.0-mc26.3`) is referenced in `build.gradle.kts` strictly as a pinned `compileOnly` Modrinth Maven coordinate (`maven.modrinth:3dskinlayers:Dt9uLOmM`). It is never included in the output JAR and is excluded from the primary `:test` runtime classpath so absent-mod isolation is verified on every build.
 
 ## Geometry Verification Script
 

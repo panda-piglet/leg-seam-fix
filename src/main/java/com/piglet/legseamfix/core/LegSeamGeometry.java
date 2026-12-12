@@ -4,6 +4,8 @@ import com.piglet.legseamfix.internal.LegSeamFixMarker;
 import com.piglet.legseamfix.mixin.CubeDeformationAccessor;
 import com.piglet.legseamfix.mixin.CubeDefinitionAccessor;
 import com.piglet.legseamfix.mixin.PartDefinitionAccessor;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.concurrent.atomic.AtomicBoolean;
 import net.minecraft.client.model.geom.ModelPart;
 import net.minecraft.client.model.geom.PartPose;
@@ -114,15 +116,20 @@ public final class LegSeamGeometry {
         final LegSeamParameters.BoxHorizontalSpec spec,
         final float targetGrowZ
     ) {
-        final boolean[] matched = new boolean[]{false};
-        PartDefinition transformed = part.transformCubes(cube -> {
-            if (!matched[0] && matchesVanillaLegCube(cube, expectedGrow)) {
-                matched[0] = true;
-                return rebuildCubeWithSpec(cube, spec, targetGrowZ);
+        PartDefinitionAccessor access = (PartDefinitionAccessor) part;
+        List<CubeDefinition> existingCubes = access.legSeamFix$getCubes();
+        List<CubeDefinition> rebuiltCubes = new ArrayList<>(existingCubes.size());
+        boolean matched = false;
+        for (CubeDefinition cube : existingCubes) {
+            if (!matched && matchesVanillaLegCube(cube, expectedGrow)) {
+                matched = true;
+                rebuiltCubes.add(rebuildCubeWithSpec(cube, spec, targetGrowZ));
+            } else {
+                rebuiltCubes.add(cube);
             }
-            return cube;
-        });
-        return new TransformResult(transformed, matched[0]);
+        }
+        PartDefinition transformed = PartDefinitionAccessor.legSeamFix$create(rebuiltCubes, access.legSeamFix$getPartPose());
+        return new TransformResult(transformed, matched);
     }
 
     private static boolean matchesVanillaLegCube(final CubeDefinition cube, final float expectedGrow) {

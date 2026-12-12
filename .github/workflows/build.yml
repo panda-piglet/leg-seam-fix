@@ -4,11 +4,13 @@ on:
   push:
     branches:
       - main
+      - "mc/**"
       - "compat/**"
       - "fix/**"
   pull_request:
     branches:
       - main
+      - "mc/**"
   workflow_dispatch:
 
 permissions:

@@ -1,14 +1,14 @@
 # Leg Seam Fix — Technical Architecture & Design
 
-This document explains the root cause of vanilla player leg seam texture bleeding in **Minecraft Java Edition 26.4**, how Leg Seam Fix resolves it without breaking animations, waist overlays, or armor, how optional **Skin Layers 3D** compatibility is isolated, and what to re-verify when migrating to future Minecraft releases.
+This document explains the root cause of vanilla player leg seam texture bleeding in **Minecraft Java Edition 26.3**, how Leg Seam Fix resolves it without breaking animations, waist overlays, or armor, how optional **Skin Layers 3D** compatibility is isolated, and what to re-verify when migrating to future Minecraft releases.
 
 ---
 
-## 1. Root Cause in Vanilla Minecraft 26.4
+## 1. Root Cause in Vanilla Minecraft 26.3
 
 ### 1.1 Leg Geometry Overlap
 
-In `HumanoidModel.createMesh` and `PlayerModel.createMesh` (Minecraft 26.4):
+In `HumanoidModel.createMesh` and `PlayerModel.createMesh` (Minecraft 26.3):
 - Right leg pivot is `(-1.9, 12.0, 0.0)` mu; left leg pivot is `(+1.9, 12.0, 0.0)` mu (`1 mu = 1/16` block before player `0.9375` entity scale).
 - Each base leg box is `4 × 12 × 4` mu (`min = (-2, 0, -2)`), so in axis-aligned pose:
   - `right_leg` spans world `X ∈ [-3.9, +0.1]`
@@ -21,7 +21,7 @@ In `HumanoidModel.createMesh` and `PlayerModel.createMesh` (Minecraft 26.4):
 
 ### 1.2 Role of Mojang's `±0.005 rad` Standing Micro-Rotation
 
-In `HumanoidModel.setupAnim` (introduced in 23w06a/23w07a for `MC-12729` / `MC-182699` / `MC-259797` and still present in 26.4), non-passenger standing legs receive:
+In `HumanoidModel.setupAnim` (introduced in 23w06a/23w07a for `MC-12729` / `MC-182699` / `MC-259797` and still present in 26.3), non-passenger standing legs receive:
 
 ```java
 rightLeg.yRot =  0.005F;  leftLeg.yRot = -0.005F;
@@ -67,7 +67,7 @@ Scheme **W1** reduces only `pants` Z deformation from `0.25F` to `0.248F` (`WAIS
 
 To avoid touching armor models, piglins, zombies, armor stands, capes, or ears:
 1. `LayerDefinitionsMixin` wraps **only** the two `PlayerModel.createMesh` calls inside `LayerDefinitions.createRoots()` (`ModelLayers.PLAYER` and `ModelLayers.PLAYER_SLIM`).
-2. `LegSeamGeometry.applyToPlayerMesh` validates vanilla `PartPose` and `4×12×4` cube definitions before rebuilding only the matching leg/pants cubes (preserving third-party child parts and skipping altered pivots).
+2. `LegSeamGeometry.applyToPlayerMesh` validates vanilla `PartPose` and `4×12×4` cube definitions before rebuilding only the matching leg/pants cubes via `PartDefinitionAccessor` (since Minecraft 26.3 does not yet provide 26.4's `PartDefinition.transformCubes` helper) and reinstalling via `PartDefinition.addOrReplaceChild`, preserving third-party child parts and skipping altered pivots.
 3. An internal `LegSeamFixMarker` propagates along `PartDefinition -> ModelPart -> PlayerModel` (excluding `PlayerCapeModel` and `PlayerEarsModel`).
 4. `PlayerModelMixin` clears only the exact `±0.005F` leg `yRot`/`zRot` values after `HumanoidModel.setupAnim` when marked and `!state.isPassenger`—preserving riding angles and custom third-party animation values.
 5. `PlayerSkinWidget` (`Model.Simple`) receives the fixed baked mesh directly and never runs `HumanoidModel.setupAnim` (stays at `0.0F` rotation naturally).
@@ -78,7 +78,7 @@ To avoid touching armor models, piglins, zombies, armor stands, capes, or ears:
 
 ### 3.1 Why an Adapter Is Needed
 
-Within `renderDistanceLOD` (default `14` blocks), **Skin Layers 3D `1.12.0-mc26.4`** intercepts `ModelPart.render` (`priority = 300`, `ci.cancel()`) on overlay parts and renders its own 3D voxel mesh built with hardcoded `(8, 12, 4)` / `(4, 12, 4)` dimensions scaled via `OffsetProvider` (`baseVoxelSize = 1.15`, `bodyVoxelWidthSize = 1.05`, `heightScaling = 1.035`).
+Within `renderDistanceLOD` (default `14` blocks), **Skin Layers 3D `1.12.0-mc26.3`** intercepts `ModelPart.render` (`priority = 300`, `ci.cancel()`) on overlay parts and renders its own 3D voxel mesh built with hardcoded `(8, 12, 4)` / `(4, 12, 4)` dimensions scaled via `OffsetProvider` (`baseVoxelSize = 1.15`, `bodyVoxelWidthSize = 1.05`, `heightScaling = 1.035`).
 
 Because 3D pants bypass 2D `ModelPart.Cube` geometry while still inheriting Leg Seam Fix's cleared `yRot = zRot = 0` parent leg rotation, unmodified `C1b + W1 + Skin Layers 3D` re-introduces 10 exposed strictly coplanar face pairs:
 - Waist front/back at `Z = ±(2 · baseVoxelSize)` (4 pairs, for all slider values).
@@ -105,7 +105,7 @@ com.piglet.legseamfix
 ```
 
 Key properties:
-- **Zero hard dependency**: `skinlayers3d` is referenced strictly as pinned `compileOnly` (`maven.modrinth:3dskinlayers:FkP6Rsat`) and never bundled.
+- **Zero hard dependency**: `skinlayers3d` is referenced strictly as pinned `compileOnly` (`maven.modrinth:3dskinlayers:Dt9uLOmM`) and never bundled.
 - **Three-state Mixin gate (`SkinLayers3DMixinPlugin`)**:
   1. Not installed → silently skipped; zero compat classes loaded.
   2. Verified `1.12.0` + ASM bytecode ABI probe passes → enabled.
@@ -127,7 +127,7 @@ Consequently, a tiny physical gap (`0.0040 mu` between base legs; `0.0010 mu` be
 
 ## 5. Related Projects
 
-- **No Leg Indent** (`1.19.2–1.20.1`, MIT, discontinued): Historically addressed the leg overlap/indent (`MC-42`) by shifting leg pivots outward from `±1.9 mu` to `±2.0 mu` so both legs aligned flush with the `±4.0 mu` torso width. While that approach removes base-leg overlap, it alters the vanilla player outer leg silhouette (`±3.9 -> ±4.0 mu`), leaves the `+0.25 mu` pants overlay still overlapping across `X = 0`, and does not address Minecraft 26.4's `±0.005F` waist Z-fighting or Skin Layers 3D's 3D voxel geometry.
+- **No Leg Indent** (`1.19.2–1.20.1`, MIT, discontinued): Historically addressed the leg overlap/indent (`MC-42`) by shifting leg pivots outward from `±1.9 mu` to `±2.0 mu` so both legs aligned flush with the `±4.0 mu` torso width. While that approach removes base-leg overlap, it alters the vanilla player outer leg silhouette (`±3.9 -> ±4.0 mu`), leaves the `+0.25 mu` pants overlay still overlapping across `X = 0`, and does not address Minecraft 26.3's `±0.005F` waist Z-fighting or Skin Layers 3D's 3D voxel geometry.
 - **Leg Seam Fix's approach**: Leg Seam Fix is a **100% independent clean-room implementation** (reusing no code from No Leg Indent or other mods). It strictly preserves Mojang's `±1.9 mu` pivots and `±3.9 / ±4.15 mu` outer leg silhouettes (Vanilla Fidelity), resolves base-leg, pants-overlay, and waist coplanarity together via C1b + W1, and provides an isolated optional adapter for Skin Layers 3D.
 
 ---
