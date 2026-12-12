@@ -2,7 +2,7 @@
 
 All notable user-facing changes to **Leg Seam Fix** (Minecraft 26.3 branch) will be documented in this file.
 
-## [0.1.0-dev.1+26.3] - 2026-12-12
+## [0.1.0+26.3] - 2026-12-12
 
 ### Added
 - Ported **Leg Seam Fix `0.1.0`** to **Minecraft Java Edition 26.3** (Java 25, Fabric Loader `>= 0.20.1`, zero Fabric API dependency).
