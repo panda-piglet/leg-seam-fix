@@ -28,7 +28,7 @@ Leg Seam Fix adjusts only the inner leg boundaries and standing leg micro-rotati
 
 ## Requirements & Compatibility
 
-- **Minecraft**: Java Edition `26.4` / `26.4.1` (single unified JAR)
+- **Minecraft**: Java Edition `26.4` / `26.4.1` (single unified JAR; see [Releases](https://github.com/panda-piglet/leg-seam-fix/releases) for the `26.3` port)
 - **Mod Loader**: Fabric Loader `>= 0.20.1`
 - **Java**: Java `25`
 - **Environment**: **Client-only** (not needed on servers)
@@ -39,10 +39,15 @@ Leg Seam Fix adjusts only the inner leg boundaries and standing leg micro-rotati
 
 ---
 
-## Installation
+## Downloads & Installation
 
-1. Install **Fabric Loader** (`>= 0.20.1`) for **Minecraft 26.4 or 26.4.1**.
-2. Download the Leg Seam Fix `.jar` file and place it into your client's `.minecraft/mods/` folder.
+| Minecraft Version | Release | Branch | Download |
+| --- | --- | --- | --- |
+| **26.4 / 26.4.1** *(unified JAR)* | [`v0.1.0+26.4-26.4.1`](https://github.com/panda-piglet/leg-seam-fix/releases/tag/v0.1.0%2B26.4-26.4.1) *(Latest)* | `main` | [`leg-seam-fix-0.1.0+26.4-26.4.1.jar`](https://github.com/panda-piglet/leg-seam-fix/releases/download/v0.1.0%2B26.4-26.4.1/leg-seam-fix-0.1.0%2B26.4-26.4.1.jar) |
+| **26.3** | [`v0.1.0+26.3`](https://github.com/panda-piglet/leg-seam-fix/releases/tag/v0.1.0%2B26.3) | `mc/26.3` | [`leg-seam-fix-0.1.0+26.3.jar`](https://github.com/panda-piglet/leg-seam-fix/releases/download/v0.1.0%2B26.3/leg-seam-fix-0.1.0%2B26.3.jar) |
+
+1. Install **Fabric Loader** (`>= 0.20.1`) for your Minecraft version (`26.4`, `26.4.1`, or `26.3`).
+2. Download the matching `.jar` from [GitHub Releases](https://github.com/panda-piglet/leg-seam-fix/releases) and place it into your client's `.minecraft/mods/` folder.
 3. Launch the game. No configuration file or extra library is needed.
 
 ---

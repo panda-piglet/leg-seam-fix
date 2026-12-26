@@ -28,7 +28,7 @@ Leg Seam Fix 仅针对玩家皮肤模型调整双腿内侧边界与站姿微旋�
 
 ## 环境要求与兼容性
 
-- **Minecraft**：Java Edition `26.4` / `26.4.1`（同一份 JAR 同时支持两个版本）
+- **Minecraft**：Java Edition `26.4` / `26.4.1`（同一份 JAR 同时支持两个版本；`26.3` 版本见 [Releases](https://github.com/panda-piglet/leg-seam-fix/releases)）
 - **加载器**：Fabric Loader `>= 0.20.1`
 - **Java**：Java `25`
 - **运行环境**：**仅客户端**（服务端无需安装）
@@ -39,10 +39,15 @@ Leg Seam Fix 仅针对玩家皮肤模型调整双腿内侧边界与站姿微旋�
 
 ---
 
-## 安装方式
+## 下载与安装方式
 
-1. 为 **Minecraft 26.4 或 26.4.1** 安装 **Fabric Loader**（`>= 0.20.1`）。
-2. 将 Leg Seam Fix 的 `.jar` 文件放入客户端 `.minecraft/mods/` 目录。
+| Minecraft 版本 | 发行版本 | 对应分支 | 下载链接 |
+| --- | --- | --- | --- |
+| **26.4 / 26.4.1**（单 JAR 统一版） | [`v0.1.0+26.4-26.4.1`](https://github.com/panda-piglet/leg-seam-fix/releases/tag/v0.1.0%2B26.4-26.4.1)（最新） | `main` | [`leg-seam-fix-0.1.0+26.4-26.4.1.jar`](https://github.com/panda-piglet/leg-seam-fix/releases/download/v0.1.0%2B26.4-26.4.1/leg-seam-fix-0.1.0%2B26.4-26.4.1.jar) |
+| **26.3** | [`v0.1.0+26.3`](https://github.com/panda-piglet/leg-seam-fix/releases/tag/v0.1.0%2B26.3) | `mc/26.3` | [`leg-seam-fix-0.1.0+26.3.jar`](https://github.com/panda-piglet/leg-seam-fix/releases/download/v0.1.0%2B26.3/leg-seam-fix-0.1.0%2B26.3.jar) |
+
+1. 为对应的 Minecraft 版本（`26.4`、`26.4.1` 或 `26.3`）安装 **Fabric Loader**（`>= 0.20.1`）。
+2. 前往 [GitHub Releases](https://github.com/panda-piglet/leg-seam-fix/releases) 下载对应版本的 `.jar` 文件并放入客户端 `.minecraft/mods/` 目录。
 3. 启动游戏即可生效，无需额外依赖或手动配置。
 
 ---
