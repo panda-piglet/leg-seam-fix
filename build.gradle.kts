@@ -53,7 +53,6 @@ dependencies {
 tasks.processResources {
     val props = mapOf(
         "version" to project.version.toString(),
-        "minecraft_version" to (project.property("minecraft_version") as String),
         "loader_version" to (project.property("loader_version") as String)
     )
     inputs.properties(props)
@@ -74,7 +73,7 @@ tasks.jar {
     }
 }
 
-// Primary test suite: runs under real Fabric Loader + MC 26.4 WITHOUT Skin Layers 3D on the runtime classpath
+// Primary test suite: runs under real Fabric Loader + MC 26.4 / 26.4.1 WITHOUT Skin Layers 3D on the runtime classpath
 // (authentically verifies State 1: Skin Layers 3D absent -> zero classloading error, core C1b+W1 intact)
 tasks.test {
     exclude("**/SkinLayers3DCompatLifecycleTest*.class")

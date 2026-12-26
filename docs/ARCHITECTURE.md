@@ -1,14 +1,14 @@
 # Leg Seam Fix — Technical Architecture & Design
 
-This document explains the root cause of vanilla player leg seam texture bleeding in **Minecraft Java Edition 26.4**, how Leg Seam Fix resolves it without breaking animations, waist overlays, or armor, how optional **Skin Layers 3D** compatibility is isolated, and what to re-verify when migrating to future Minecraft releases.
+This document explains the root cause of vanilla player leg seam texture bleeding in **Minecraft Java Edition 26.4 / 26.4.1**, how Leg Seam Fix resolves it without breaking animations, waist overlays, or armor, how optional **Skin Layers 3D** compatibility is isolated, and what to re-verify when migrating to future Minecraft releases.
 
 ---
 
-## 1. Root Cause in Vanilla Minecraft 26.4
+## 1. Root Cause in Vanilla Minecraft 26.4 / 26.4.1
 
 ### 1.1 Leg Geometry Overlap
 
-In `HumanoidModel.createMesh` and `PlayerModel.createMesh` (Minecraft 26.4):
+In `HumanoidModel.createMesh` and `PlayerModel.createMesh` (Minecraft 26.4 / 26.4.1):
 - Right leg pivot is `(-1.9, 12.0, 0.0)` mu; left leg pivot is `(+1.9, 12.0, 0.0)` mu (`1 mu = 1/16` block before player `0.9375` entity scale).
 - Each base leg box is `4 × 12 × 4` mu (`min = (-2, 0, -2)`), so in axis-aligned pose:
   - `right_leg` spans world `X ∈ [-3.9, +0.1]`
@@ -21,7 +21,7 @@ In `HumanoidModel.createMesh` and `PlayerModel.createMesh` (Minecraft 26.4):
 
 ### 1.2 Role of Mojang's `±0.005 rad` Standing Micro-Rotation
 
-In `HumanoidModel.setupAnim` (introduced in 23w06a/23w07a for `MC-12729` / `MC-182699` / `MC-259797` and still present in 26.4), non-passenger standing legs receive:
+In `HumanoidModel.setupAnim` (introduced in 23w06a/23w07a for `MC-12729` / `MC-182699` / `MC-259797` and still present in 26.4 / 26.4.1), non-passenger standing legs receive:
 
 ```java
 rightLeg.yRot =  0.005F;  leftLeg.yRot = -0.005F;
